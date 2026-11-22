@@ -7,21 +7,20 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class HashDelimitedOrderSource implements OrderSource {
 
     @Override
-    public List<Order> getOrders(File file) {
+    public List<Order> getOrders(File file) throws IOException {
 
 
         String line;
         List<Order> orders = new ArrayList<>();
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
 
-            while ((line = bufferedReader.readLine())!=null){
+            while ((line = bufferedReader.readLine()) != null) {
                 String[] orderLine = line.split("#", -1);
                 LocalDateTime dateTime = LocalDateTime.parse(orderLine[0]);
                 String companyName = orderLine[1];
@@ -31,9 +30,8 @@ public class HashDelimitedOrderSource implements OrderSource {
                 orders.add(order);
             }
 
-        } catch (IOException e) {
-            System.out.println("Ошибка чтения файла");
         }
+
         return orders;
     }
 }

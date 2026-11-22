@@ -3,7 +3,7 @@ package org.example.entity;
 import java.time.LocalDateTime;
 
 public class Order {
-    private LocalDateTime  orderDate;
+    private LocalDateTime orderDate;
     private String companyName;
     private int amountKg;
 
