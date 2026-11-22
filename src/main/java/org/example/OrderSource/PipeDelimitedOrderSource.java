@@ -13,7 +13,7 @@ import java.util.List;
 public class PipeDelimitedOrderSource implements OrderSource {
 
     @Override
-    public List<Order> getOrders(File file) {
+    public List<Order> getOrders(File file) throws  IOException {
         String line;
         List<Order> orders = new ArrayList<>();
         try (BufferedReader bufferedReader = new BufferedReader(new FileReader(file))) {
@@ -30,8 +30,6 @@ public class PipeDelimitedOrderSource implements OrderSource {
 
 
             }
-        } catch (IOException e) {
-            System.out.println("Ошибка чтения файла ");
         }
         return orders;
     }
